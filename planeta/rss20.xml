@@ -9,6 +9,33 @@
 	<atom:link rel="self" href="http://tilde.pt/~marado/planeta/rss20.xml" type="application/rss+xml"/>
 
 <item>
+	<title>~alchimista: Olá, mundo! (ou: quem anda por trás deste terminal)</title>
+	<guid isPermaLink="false">https://tilde.pt/~alchimista/blog/./ola-mundo-ou-quem-anda-por-tras-deste-terminal.html</guid>
+	<link>https://tilde.pt/~alchimista/blog/ola-mundo-ou-quem-anda-por-tras-deste-terminal.html</link>
+	<description>&lt;p&gt;Sou o &lt;strong&gt;Alchimista&lt;/strong&gt; — colaborador e programador no universo &lt;strong&gt;Wikimedia&lt;/strong&gt; desde 2006.&lt;/p&gt;
+
+&lt;p&gt;Nos últimos vinte anos tenho passado boa parte do tempo na interseção entre &lt;strong&gt;conhecimento aberto&lt;/strong&gt;, &lt;strong&gt;cultura livre&lt;/strong&gt; e &lt;strong&gt;tecnologia&lt;/strong&gt;. Isso traduz-se em muito desenvolvimento de &lt;em&gt;bots&lt;/em&gt;, automação, processamento de dados e ferramentas para os projetos Wikimedia, mas também em trabalho de comunidade, formação e divulgação.&lt;/p&gt;
+
+&lt;h3&gt;O que ando a fazer&lt;/h3&gt;
+
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Wikimedia Portugal&lt;/strong&gt;: sou membro fundador, já fui desempenhando vários papéis e atualmente assumo a presidência.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;FLUP&lt;/strong&gt;: estudo Ciência da Informação na Faculdade de Letras da Universidade do Porto.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;Interesses&lt;/h3&gt;
+
+&lt;p&gt;Interessa-me sobretudo o ponto onde a tecnologia, a ciência da informação e o património cultural se cruzam — com atenção especial a:
+* Wikidata e dados ligados (&lt;em&gt;linked data&lt;/em&gt;)
+* Diversidade linguística
+* Interoperabilidade e dados culturais abertos&lt;/p&gt;
+
+&lt;p&gt;Colaboro com instituições académicas, culturais e comunidades para pensar formas abertas e sustentáveis de criar, organizar e partilhar conhecimento.&lt;/p&gt;
+
+&lt;hr /&gt;</description>
+	<pubDate>Sun, 27 Dec 2026 19:07:31 +0000</pubDate>
+</item>
+<item>
 	<title>~marado: Remember burning DVDs?</title>
 	<guid isPermaLink="false">https://tilde.pt/~marado/blog/./remember-burning-dvds.html</guid>
 	<link>https://tilde.pt/~marado/blog/remember-burning-dvds.html</link>
@@ -948,22 +975,6 @@ all over the world livecoding sounds for your pleasure! &lt;/p&gt;
 
 &lt;p&gt;tags: &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_Merankorii.html&quot;&gt;Merankorii&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_live.html&quot;&gt;live&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_music.html&quot;&gt;music&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_tidalcycles.html&quot;&gt;tidalcycles&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_algorave.html&quot;&gt;algorave&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_concert.html&quot;&gt;concert&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_en.html&quot;&gt;en&lt;/a&gt;&lt;/p&gt;</description>
 	<pubDate>Mon, 19 Dec 2022 23:37:40 +0000</pubDate>
-</item>
-<item>
-	<title>~budd: Obrigado</title>
-	<guid isPermaLink="false">https://tilde.pt/~budd/blog/./obrigado.html</guid>
-	<link>https://tilde.pt/~budd/blog/obrigado.html</link>
-	<description>&lt;p&gt;Obrigado aos administradores e usários pela existência,manutenção e uso deste espaço online.&lt;/p&gt;
-
-&lt;p&gt;Pude ter o meu cantinho online e fui bem recebido.&lt;/p&gt;
-
-&lt;p&gt;Quero contribuir para este espaço da melhor forma, usufruindo do que tem para oferecer e se possível deixar mais e melhor.&lt;/p&gt;
-
-&lt;p&gt;Obrigado e até breve.
-budd &lt;/p&gt;
-
-&lt;p&gt;tags: &lt;a href=&quot;https://tilde.pt/~budd/blog/tag_obrigado.html&quot;&gt;obrigado&lt;/a&gt;&lt;/p&gt;</description>
-	<pubDate>Mon, 12 Dec 2022 22:10:40 +0000</pubDate>
 </item>
 
 </channel>

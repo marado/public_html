@@ -5,6 +5,19 @@
     <foaf:homepage/>
     <foaf:member>
       <foaf:Agent>
+        <foaf:name>~alchimista</foaf:name>
+        <foaf:weblog>
+          <foaf:Document rdf:about="https://tilde.pt/~alchimista/blog/index.html">
+            <dc:title>~alchimista@tilde.pt :: blog</dc:title>
+            <rdfs:seeAlso>
+              <rss:channel rdf:about="https://tilde.pt/~alchimista/blog/feed.rss"/>
+            </rdfs:seeAlso>
+          </foaf:Document>
+        </foaf:weblog>
+      </foaf:Agent>
+    </foaf:member>
+    <foaf:member>
+      <foaf:Agent>
         <foaf:name>~budd</foaf:name>
         <foaf:weblog>
           <foaf:Document rdf:about="https://tilde.pt/~budd/blog/index.html">

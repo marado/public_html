@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:planet="http://planet.intertwingly.net/" xmlns:indexing="urn:atom-extension:indexing" indexing:index="no"><access:restriction xmlns:access="http://www.bloglines.com/about/specs/fac-1.0" relationship="deny"/>
   <title>Planeta Tilde</title>
-  <updated>2026-10-11T19:14:46Z</updated>
+  <updated>2026-12-27T23:21:26Z</updated>
   <generator uri="http://intertwingly.net/code/venus/">Venus</generator>
   <author>
     <name>Marcos Marado</name>
@@ -10,6 +10,46 @@
   <id>http://tilde.pt/~marado/planeta/atom.xml</id>
   <link href="http://tilde.pt/~marado/planeta/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="http://tilde.pt/~marado/planeta/" rel="alternate"/>
+
+  <entry xml:lang="en">
+    <id>https://tilde.pt/~alchimista/blog/./ola-mundo-ou-quem-anda-por-tras-deste-terminal.html</id>
+    <link href="https://tilde.pt/~alchimista/blog/ola-mundo-ou-quem-anda-por-tras-deste-terminal.html" rel="alternate" type="text/html"/>
+    <title>Olá, mundo! (ou: quem anda por trás deste terminal)</title>
+    <summary type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>Sou o <strong>Alchimista</strong> — colaborador e programador no universo <strong>Wikimedia</strong> desde 2006.</p>
+
+<p>Nos últimos vinte anos tenho passado boa parte do tempo na interseção entre <strong>conhecimento aberto</strong>, <strong>cultura livre</strong> e <strong>tecnologia</strong>. Isso traduz-se em muito desenvolvimento de <em>bots</em>, automação, processamento de dados e ferramentas para os projetos Wikimedia, mas também em trabalho de comunidade, formação e divulgação.</p>
+
+<h3>O que ando a fazer</h3>
+
+<ul>
+<li><strong>Wikimedia Portugal</strong>: sou membro fundador, já fui desempenhando vários papéis e atualmente assumo a presidência.</li>
+<li><strong>FLUP</strong>: estudo Ciência da Informação na Faculdade de Letras da Universidade do Porto.</li>
+</ul>
+
+<h3>Interesses</h3>
+
+<p>Interessa-me sobretudo o ponto onde a tecnologia, a ciência da informação e o património cultural se cruzam — com atenção especial a:
+* Wikidata e dados ligados (<em>linked data</em>)
+* Diversidade linguística
+* Interoperabilidade e dados culturais abertos</p>
+
+<p>Colaboro com instituições académicas, culturais e comunidades para pensar formas abertas e sustentáveis de criar, organizar e partilhar conhecimento.</p>
+
+<hr/></div>
+    </summary>
+    <updated>2026-12-27T19:07:31Z</updated>
+    <author>
+      <name>~alchimista</name>
+    </author>
+    <source>
+      <id>https://tilde.pt/~alchimista/blog/index.html</id>
+      <link href="https://tilde.pt/~alchimista/blog/index.html" rel="alternate" type="text/html"/>
+      <link href="https://tilde.pt/~alchimista/blog/feed.rss" rel="self" type="application/rss+xml"/>
+      <subtitle>um blog na tildelândia</subtitle>
+      <title>~alchimista@tilde.pt :: blog</title>
+      <updated>2026-12-27T19:34:07Z</updated>
+    </source>
+  </entry>
 
   <entry xml:lang="en">
     <id>https://tilde.pt/~marado/blog/./remember-burning-dvds.html</id>
@@ -68,7 +108,7 @@
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -148,7 +188,7 @@ pessoalmente em <a href="https://tilde.pt/~dfaria">https://tilde.pt/~dfaria</a>.
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -416,7 +456,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -434,7 +474,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -454,7 +494,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -474,7 +514,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -492,7 +532,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -510,7 +550,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -532,7 +572,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -550,7 +590,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -572,7 +612,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -594,7 +634,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -628,7 +668,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -650,7 +690,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -668,7 +708,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -689,7 +729,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -707,7 +747,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -745,7 +785,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -763,7 +803,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -783,7 +823,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -805,7 +845,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -827,7 +867,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -845,7 +885,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -865,7 +905,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -887,7 +927,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -907,7 +947,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -925,7 +965,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -947,7 +987,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -971,7 +1011,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -991,7 +1031,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-10-11T19:14:46Z</updated>
+      <updated>2026-12-27T23:21:26Z</updated>
     </source>
   </entry>
 
@@ -1748,36 +1788,6 @@ all over the world livecoding sounds for your pleasure! </p>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
       <updated>2026-10-11T19:14:31Z</updated>
-    </source>
-  </entry>
-
-  <entry xml:lang="en">
-    <id>https://tilde.pt/~budd/blog/./obrigado.html</id>
-    <link href="https://tilde.pt/~budd/blog/obrigado.html" rel="alternate" type="text/html"/>
-    <title>Obrigado</title>
-    <summary type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>Obrigado aos administradores e usários pela existência,manutenção e uso deste espaço online.</p>
-
-<p>Pude ter o meu cantinho online e fui bem recebido.</p>
-
-<p>Quero contribuir para este espaço da melhor forma, usufruindo do que tem para oferecer e se possível deixar mais e melhor.</p>
-
-<p>Obrigado e até breve.
-budd </p>
-
-<p>tags: <a href="https://tilde.pt/~budd/blog/tag_obrigado.html">obrigado</a></p>
-</div>
-    </summary>
-    <updated>2022-12-12T22:10:40Z</updated>
-    <author>
-      <name>~budd</name>
-    </author>
-    <source>
-      <id>https://tilde.pt/~budd/blog/index.html</id>
-      <link href="https://tilde.pt/~budd/blog/index.html" rel="alternate" type="text/html"/>
-      <link href="https://tilde.pt/~budd/blog/feed.rss" rel="self" type="application/rss+xml"/>
-      <subtitle>um blog na tildelândia</subtitle>
-      <title>o meu tildelog</title>
-      <updated>2022-12-24T00:03:56Z</updated>
     </source>
   </entry>
 </feed>

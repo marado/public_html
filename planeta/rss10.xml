@@ -15,6 +15,7 @@
 
 	<items>
 		<rdf:Seq>
+			<rdf:li rdf:resource="https://tilde.pt/~alchimista/blog/./ola-mundo-ou-quem-anda-por-tras-deste-terminal.html" />
 			<rdf:li rdf:resource="https://tilde.pt/~marado/blog/./remember-burning-dvds.html" />
 			<rdf:li rdf:resource="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/2026/09/Zx-Spectrum" />
 			<rdf:li rdf:resource="https://tilde.pt/~dfaria/blog/./um-regresso-a-web-10.html" />
@@ -74,11 +75,37 @@
 			<rdf:li rdf:resource="https://tilde.pt/~rlafuente/blog/./bots-de-mastodon-o-que-sao-como-fazer-e-a-botiqueta.html" />
 			<rdf:li rdf:resource="https://tilde.pt/~budd/blog/./quote.html" />
 			<rdf:li rdf:resource="https://tilde.pt/~marado/blog/./merankorii-live-at-club-tidals-night-stream.html" />
-			<rdf:li rdf:resource="https://tilde.pt/~budd/blog/./obrigado.html" />
 		</rdf:Seq>
 	</items>
 </channel>
 
+<item rdf:about="https://tilde.pt/~alchimista/blog/./ola-mundo-ou-quem-anda-por-tras-deste-terminal.html">
+	<title>~alchimista: Olá, mundo! (ou: quem anda por trás deste terminal)</title>
+	<link>https://tilde.pt/~alchimista/blog/ola-mundo-ou-quem-anda-por-tras-deste-terminal.html</link>
+	<content:encoded>&lt;p&gt;Sou o &lt;strong&gt;Alchimista&lt;/strong&gt; — colaborador e programador no universo &lt;strong&gt;Wikimedia&lt;/strong&gt; desde 2006.&lt;/p&gt;
+
+&lt;p&gt;Nos últimos vinte anos tenho passado boa parte do tempo na interseção entre &lt;strong&gt;conhecimento aberto&lt;/strong&gt;, &lt;strong&gt;cultura livre&lt;/strong&gt; e &lt;strong&gt;tecnologia&lt;/strong&gt;. Isso traduz-se em muito desenvolvimento de &lt;em&gt;bots&lt;/em&gt;, automação, processamento de dados e ferramentas para os projetos Wikimedia, mas também em trabalho de comunidade, formação e divulgação.&lt;/p&gt;
+
+&lt;h3&gt;O que ando a fazer&lt;/h3&gt;
+
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Wikimedia Portugal&lt;/strong&gt;: sou membro fundador, já fui desempenhando vários papéis e atualmente assumo a presidência.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;FLUP&lt;/strong&gt;: estudo Ciência da Informação na Faculdade de Letras da Universidade do Porto.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;Interesses&lt;/h3&gt;
+
+&lt;p&gt;Interessa-me sobretudo o ponto onde a tecnologia, a ciência da informação e o património cultural se cruzam — com atenção especial a:
+* Wikidata e dados ligados (&lt;em&gt;linked data&lt;/em&gt;)
+* Diversidade linguística
+* Interoperabilidade e dados culturais abertos&lt;/p&gt;
+
+&lt;p&gt;Colaboro com instituições académicas, culturais e comunidades para pensar formas abertas e sustentáveis de criar, organizar e partilhar conhecimento.&lt;/p&gt;
+
+&lt;hr /&gt;</content:encoded>
+	<dc:date>2026-12-27T19:07:31+00:00</dc:date>
+	<dc:creator>~alchimista</dc:creator>
+</item>
 <item rdf:about="https://tilde.pt/~marado/blog/./remember-burning-dvds.html">
 	<title>~marado: Remember burning DVDs?</title>
 	<link>https://tilde.pt/~marado/blog/remember-burning-dvds.html</link>
@@ -988,22 +1015,6 @@ all over the world livecoding sounds for your pleasure! &lt;/p&gt;
 &lt;p&gt;tags: &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_Merankorii.html&quot;&gt;Merankorii&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_live.html&quot;&gt;live&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_music.html&quot;&gt;music&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_tidalcycles.html&quot;&gt;tidalcycles&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_algorave.html&quot;&gt;algorave&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_concert.html&quot;&gt;concert&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_en.html&quot;&gt;en&lt;/a&gt;&lt;/p&gt;</content:encoded>
 	<dc:date>2022-12-19T23:37:40+00:00</dc:date>
 	<dc:creator>~marado</dc:creator>
-</item>
-<item rdf:about="https://tilde.pt/~budd/blog/./obrigado.html">
-	<title>~budd: Obrigado</title>
-	<link>https://tilde.pt/~budd/blog/obrigado.html</link>
-	<content:encoded>&lt;p&gt;Obrigado aos administradores e usários pela existência,manutenção e uso deste espaço online.&lt;/p&gt;
-
-&lt;p&gt;Pude ter o meu cantinho online e fui bem recebido.&lt;/p&gt;
-
-&lt;p&gt;Quero contribuir para este espaço da melhor forma, usufruindo do que tem para oferecer e se possível deixar mais e melhor.&lt;/p&gt;
-
-&lt;p&gt;Obrigado e até breve.
-budd &lt;/p&gt;
-
-&lt;p&gt;tags: &lt;a href=&quot;https://tilde.pt/~budd/blog/tag_obrigado.html&quot;&gt;obrigado&lt;/a&gt;&lt;/p&gt;</content:encoded>
-	<dc:date>2022-12-12T22:10:40+00:00</dc:date>
-	<dc:creator>~budd</dc:creator>
 </item>
 
 </rdf:RDF>
