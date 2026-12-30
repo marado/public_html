@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:planet="http://planet.intertwingly.net/" xmlns:indexing="urn:atom-extension:indexing" indexing:index="no"><access:restriction xmlns:access="http://www.bloglines.com/about/specs/fac-1.0" relationship="deny"/>
   <title>Planeta Tilde</title>
-  <updated>2026-12-27T23:21:26Z</updated>
+  <updated>2026-12-30T01:55:48Z</updated>
   <generator uri="http://intertwingly.net/code/venus/">Venus</generator>
   <author>
     <name>Marcos Marado</name>
@@ -10,6 +10,142 @@
   <id>http://tilde.pt/~marado/planeta/atom.xml</id>
   <link href="http://tilde.pt/~marado/planeta/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="http://tilde.pt/~marado/planeta/" rel="alternate"/>
+
+  <entry xml:lang="en">
+    <id>https://tilde.pt/~marado/blog/./networking-on-freedos-running-on-gnome-boxes---a-doscember-exercise.html</id>
+    <link href="https://tilde.pt/~marado/blog/networking-on-freedos-running-on-gnome-boxes---a-doscember-exercise.html" rel="alternate" type="text/html"/>
+    <title>Networking on FreeDOS running on Gnome Boxes - a #DOScember exercise</title>
+    <summary type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>For this year's #DOScember (which I found out only yesterday), here's a "tip":</p>
+
+<p>If you are trying to have TCP networking on a FreeDOS instalation running
+inside Gnome Boxes, this is what you need to do:</p>
+
+<ol>
+<li>download the live CD</li>
+<li>use the live CD to install FreeDOS (full installation)</li>
+<li>after installation, shutdown the VM</li>
+<li><p>rightclick on your VM, go to "Preferences" and "Edit Configuration":</p>
+
+<p>Here, where you see</p>
+
+<pre/>
+
+<p>change it to</p>
+
+<pre/></li>
+<li><p>boot up FreeDOS, and you should have network, with the DHCP client giving
+you a working IP.</p></li>
+</ol>
+
+<p>Gnome Boxes uses virtio, and for systems that do not support it it emulates a
+Realtek RTL8139 by default. FreeDOS does not support virtio, but it does
+support RTL8139 - I do not know why RTSPKT.COM fails in this scenario. Instead
+of debuging it (December is ending soon!), I changed the interface to an AMD
+PCnet, which is also supported out of the box... and this one works.</p>
+
+<p>And how do you make sure your network is operating correctly? Well, you'll find
+plenty of useful network utilities in C:\NET\MTCP (and the rest of that NET
+directory is worth taking a look!), including a PING.EXE!</p>
+
+<p>But, but... PING works fine, but some other network commands (wget, for eg.)
+don't! Why?</p>
+
+<p>Well... FreeDOS comes with two different network stacks (three actually, but I
+won't even talk about the third), MTCP and WATTCP. While MTCP has DHCP working
+fine... WATTCP doesn't (don't ask me why, remember what I said about no time
+for debug!). Not a problem, tho: run C:\NET\MTCP\DHCP.EXE and it will end up by
+telling you the configured network (IP, etc.), and you can just EDIT
+C:\FREEDOS\WATTCP.CFG that should be saying</p>
+
+<pre>my_ip = dhcp
+</pre>
+
+<p>and change it to instead say</p>
+
+<pre>my_ip = 10.0.2.15
+netmask = 255.255.255.0
+gateway = 10.0.2.2
+nameserver = 10.0.2.3
+</pre>
+
+<p>And voilá, wget now works! Of course...</p>
+
+<ul>
+<li>wget does not support https correctly</li>
+<li>htget does not support https at all</li>
+<li>sshdos and scpdos do not work</li>
+<li>links does not work (the lite version neither)</li>
+<li>lynx does not work</li>
+</ul>
+
+<p>So, hm, how do I get something that works, hm? Well... We have the graphical
+browser (email client and more) arachne installed (remember when I said at the
+beginning to do a full install?), and it has multiple ways of network
+support... but, just like with WATTCP, now that we have MTCP handling our
+network, we can just configure it to use those settings (ip, netmask, etc...)
+only, if I do, Arachne freezes.</p>
+
+<p>There's another browser installed, however: dillo! When I tried it, it wasn't
+able to resolve any address, but it looks like that's because it uses WATTCP
+and not the system's default, so I had to</p>
+
+<blockquote>
+  <p>COPY C:\FREEDOS\WATTCP.CFG C:\NET\DILLO\ETC\WATTCP.CFG</p>
+</blockquote>
+
+<p>and now the browser works... or does it? It solves the addresses, but clicking
+on links or typing addresses didn't do anything... until I clicked on a link
+that gave me a forbidden error - and that made me think that... well, it is an
+https issue (tldr: it's not working) joining the fact that it is very hard to
+find a corner of the web that doesn't force you to https. Fortunately there's
+<a href="http://neverssl.com">http://neverssl.com</a> that exists exactly to be a
+non-https website!</p>
+
+<p>So, now I have a web browser, but without https support...</p>
+
+<p>Running FDIMPLES (FreeDOS package manager) I saw the entire list of what was
+installed, and saw a couple of useful things there to try that are not on
+<code>C:\NET</code>: <code>curl</code> and <code>rsync</code>, they're at <code>C:\FREEDOS\BIN\</code>.</p>
+
+<p><code>curl</code> works as expected - for http, but for https it fails (lack of
+randomness). So many issues (and old versions of things) - should I be using a
+development version of FreeDOS instead?</p>
+
+<p>As for rsync... this version does not have ssh support.</p>
+
+<h3>So... what now?</h3>
+
+<p>There's no conclusion to be had, this was just me spending a couple of hours
+playing with FreeDOS, running it on Gnome Boxes, and seeing what's the state of
+its networking stuff. I guess my next step would be to figure out what would be
+my favorite way of getting files moving across the host machine and FreeDOS (an
+http server? an ftp server? mounting the FreeDOS filesystem on the host?) - I
+wanted to try <a href="https://github.com/jhpyle/mTCP">mTCP's fork with UTF8
+support</a>... But I suspect all of that will be
+left for next #DOScember!</p>
+
+<p><em>Note: if you were trying to read this blog post on <a href="https://tilde.pt/~marado/planeta/">planeta
+tilde</a>, try directly <a href="https://tilde.pt/~marado/blog/networking-on-freedos-running-on-gnome-boxes---a-doscember-exercise.html">on my
+blog</a>
+instead, as this blog post contains XML that the planet software fails to
+process correctly.</em></p>
+
+<p>tags: <a href="https://tilde.pt/~marado/blog/tag_dos.html">dos</a>, <a href="https://tilde.pt/~marado/blog/tag_doscember.html">doscember</a>, <a href="https://tilde.pt/~marado/blog/tag_freedos.html">freedos</a>, <a href="https://tilde.pt/~marado/blog/tag_gnome-boxes.html">gnome-boxes</a>, <a href="https://tilde.pt/~marado/blog/tag_gnome.html">gnome</a>, <a href="https://tilde.pt/~marado/blog/tag_boxes.html">boxes</a>, <a href="https://tilde.pt/~marado/blog/tag_vm.html">vm</a>, <a href="https://tilde.pt/~marado/blog/tag_wattcp.html">wattcp</a>, <a href="https://tilde.pt/~marado/blog/tag_rtl8139.html">rtl8139</a>, <a href="https://tilde.pt/~marado/blog/tag_pcnet.html">pcnet</a>, <a href="https://tilde.pt/~marado/blog/tag_mtcp.html">mtcp</a>, <a href="https://tilde.pt/~marado/blog/tag_tcp.html">tcp</a>, <a href="https://tilde.pt/~marado/blog/tag_wget.html">wget</a>, <a href="https://tilde.pt/~marado/blog/tag_htget.html">htget</a>, <a href="https://tilde.pt/~marado/blog/tag_ssh.html">ssh</a>, <a href="https://tilde.pt/~marado/blog/tag_links.html">links</a>, <a href="https://tilde.pt/~marado/blog/tag_lynx.html">lynx</a>, <a href="https://tilde.pt/~marado/blog/tag_https.html">https</a>, <a href="https://tilde.pt/~marado/blog/tag_neverssl.html">neverssl</a>, <a href="https://tilde.pt/~marado/blog/tag_arachne.html">arachne</a>, <a href="https://tilde.pt/~marado/blog/tag_dillo.html">dillo</a>, <a href="https://tilde.pt/~marado/blog/tag_fdimples.html">fdimples</a>, <a href="https://tilde.pt/~marado/blog/tag_curl.html">curl</a>, <a href="https://tilde.pt/~marado/blog/tag_rsync.html">rsync</a>, <a href="https://tilde.pt/~marado/blog/tag_planeta.html">planeta</a>, <a href="https://tilde.pt/~marado/blog/tag_tilde.html">tilde</a>, <a href="https://tilde.pt/~marado/blog/tag_en.html">en</a></p>
+</div>
+    </summary>
+    <updated>2026-12-30T01:43:26Z</updated>
+    <author>
+      <name>~marado</name>
+    </author>
+    <source>
+      <id>https://tilde.pt/~marado/blog/index.html</id>
+      <link href="https://tilde.pt/~marado/blog/index.html" rel="alternate" type="text/html"/>
+      <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
+      <subtitle>a tildelog on tildeverse</subtitle>
+      <title>~marado's tildelog</title>
+      <updated>2026-12-30T01:54:48Z</updated>
+    </source>
+  </entry>
 
   <entry xml:lang="en">
     <id>https://tilde.pt/~alchimista/blog/./ola-mundo-ou-quem-anda-por-tras-deste-terminal.html</id>
@@ -86,7 +222,7 @@
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-10-11T19:14:31Z</updated>
+      <updated>2026-12-30T01:54:48Z</updated>
     </source>
   </entry>
 
@@ -108,7 +244,7 @@
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -188,7 +324,7 @@ pessoalmente em <a href="https://tilde.pt/~dfaria">https://tilde.pt/~dfaria</a>.
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -212,7 +348,7 @@ pessoalmente em <a href="https://tilde.pt/~dfaria">https://tilde.pt/~dfaria</a>.
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-10-11T19:14:31Z</updated>
+      <updated>2026-12-30T01:54:48Z</updated>
     </source>
   </entry>
 
@@ -239,7 +375,7 @@ pessoalmente em <a href="https://tilde.pt/~dfaria">https://tilde.pt/~dfaria</a>.
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-10-11T19:14:31Z</updated>
+      <updated>2026-12-30T01:54:48Z</updated>
     </source>
   </entry>
 
@@ -273,7 +409,7 @@ pessoalmente em <a href="https://tilde.pt/~dfaria">https://tilde.pt/~dfaria</a>.
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-10-11T19:14:31Z</updated>
+      <updated>2026-12-30T01:54:48Z</updated>
     </source>
   </entry>
 
@@ -317,7 +453,7 @@ edition</a>.</p>
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-10-11T19:14:31Z</updated>
+      <updated>2026-12-30T01:54:48Z</updated>
     </source>
   </entry>
 
@@ -370,7 +506,7 @@ edition</a>.</p>
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-10-11T19:14:31Z</updated>
+      <updated>2026-12-30T01:54:48Z</updated>
     </source>
   </entry>
 
@@ -410,7 +546,7 @@ edition</a>.</p>
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-10-11T19:14:31Z</updated>
+      <updated>2026-12-30T01:54:48Z</updated>
     </source>
   </entry>
 
@@ -434,7 +570,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-10-11T19:14:31Z</updated>
+      <updated>2026-12-30T01:54:48Z</updated>
     </source>
   </entry>
 
@@ -456,7 +592,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -474,7 +610,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -494,7 +630,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -514,7 +650,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -532,7 +668,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -550,7 +686,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -572,7 +708,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -590,7 +726,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -612,7 +748,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -634,7 +770,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -668,7 +804,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -690,7 +826,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -708,7 +844,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -729,7 +865,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -747,7 +883,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -785,7 +921,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -803,7 +939,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -823,7 +959,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -845,7 +981,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -867,7 +1003,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -885,7 +1021,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -905,7 +1041,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -927,7 +1063,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -947,7 +1083,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -965,7 +1101,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -987,7 +1123,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -1011,7 +1147,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -1031,7 +1167,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-27T23:21:26Z</updated>
+      <updated>2026-12-30T01:55:48Z</updated>
     </source>
   </entry>
 
@@ -1114,7 +1250,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-10-11T19:14:31Z</updated>
+      <updated>2026-12-30T01:54:48Z</updated>
     </source>
   </entry>
 
@@ -1371,7 +1507,7 @@ workshop</a>...</p>
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-10-11T19:14:31Z</updated>
+      <updated>2026-12-30T01:54:48Z</updated>
     </source>
   </entry>
 
@@ -1447,7 +1583,7 @@ partido que está por detrás disso é o Partido Socialista.</p>
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-10-11T19:14:31Z</updated>
+      <updated>2026-12-30T01:54:48Z</updated>
     </source>
   </entry>
 
@@ -1569,7 +1705,7 @@ you only have access to the remote machine via a jump host...</p>
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-10-11T19:14:31Z</updated>
+      <updated>2026-12-30T01:54:48Z</updated>
     </source>
   </entry>
 
@@ -1750,44 +1886,6 @@ para erros que possa ter feito e sugestões técnicas!)</p>
       <subtitle>um blog na tildelândia</subtitle>
       <title>o meu tildelog</title>
       <updated>2022-12-24T00:03:56Z</updated>
-    </source>
-  </entry>
-
-  <entry xml:lang="en">
-    <id>https://tilde.pt/~marado/blog/./merankorii-live-at-club-tidals-night-stream.html</id>
-    <link href="https://tilde.pt/~marado/blog/merankorii-live-at-club-tidals-night-stream.html" rel="alternate" type="text/html"/>
-    <title>Merankorii Live at Club Tidal's Night Stream</title>
-    <summary type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p><img alt="Poster image for the festival" src="https://tilde.pt/~marado/blog/longestnight-sunset.svg" title=""/></p>
-
-<p>Celebrating the shortest?/longest? night (depending on where you are in the
-world), this year's Club Tidal solsice party is going to be a
-<a href="https://sun.tidalcycles.org/">24 hours festival</a>, and my solo musical project
-<a href="https://merankorii.blogspot.com/">Merankorii</a> is going to participate by
-playing Cycle #35 (if you're in Portugal, that will be at 21:20, on December
-21).</p>
-
-<p>As some of you know, Yule is when my birthday also is, so this is a special
-celebration for me...</p>
-
-<p>This online festival is going to be live streamed, so make sure to tune in
-during this 24h period and celebrate the Solstice by witnessing to people from
-all over the world livecoding sounds for your pleasure! </p>
-
-<p>tags: <a href="https://tilde.pt/~marado/blog/tag_Merankorii.html">Merankorii</a>, <a href="https://tilde.pt/~marado/blog/tag_live.html">live</a>, <a href="https://tilde.pt/~marado/blog/tag_music.html">music</a>, <a href="https://tilde.pt/~marado/blog/tag_tidalcycles.html">tidalcycles</a>, <a href="https://tilde.pt/~marado/blog/tag_algorave.html">algorave</a>, <a href="https://tilde.pt/~marado/blog/tag_concert.html">concert</a>, <a href="https://tilde.pt/~marado/blog/tag_en.html">en</a></p>
-
-</div>
-    </summary>
-    <updated>2022-12-19T23:37:40Z</updated>
-    <author>
-      <name>~marado</name>
-    </author>
-    <source>
-      <id>https://tilde.pt/~marado/blog/index.html</id>
-      <link href="https://tilde.pt/~marado/blog/index.html" rel="alternate" type="text/html"/>
-      <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
-      <subtitle>a tildelog on tildeverse</subtitle>
-      <title>~marado's tildelog</title>
-      <updated>2026-10-11T19:14:31Z</updated>
     </source>
   </entry>
 </feed>

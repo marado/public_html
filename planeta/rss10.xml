@@ -15,6 +15,7 @@
 
 	<items>
 		<rdf:Seq>
+			<rdf:li rdf:resource="https://tilde.pt/~marado/blog/./networking-on-freedos-running-on-gnome-boxes---a-doscember-exercise.html" />
 			<rdf:li rdf:resource="https://tilde.pt/~alchimista/blog/./ola-mundo-ou-quem-anda-por-tras-deste-terminal.html" />
 			<rdf:li rdf:resource="https://tilde.pt/~marado/blog/./remember-burning-dvds.html" />
 			<rdf:li rdf:resource="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/2026/09/Zx-Spectrum" />
@@ -74,11 +75,132 @@
 			<rdf:li rdf:resource="https://tilde.pt/~marado/blog/./how-to-scp-with-a-jump-host.html" />
 			<rdf:li rdf:resource="https://tilde.pt/~rlafuente/blog/./bots-de-mastodon-o-que-sao-como-fazer-e-a-botiqueta.html" />
 			<rdf:li rdf:resource="https://tilde.pt/~budd/blog/./quote.html" />
-			<rdf:li rdf:resource="https://tilde.pt/~marado/blog/./merankorii-live-at-club-tidals-night-stream.html" />
 		</rdf:Seq>
 	</items>
 </channel>
 
+<item rdf:about="https://tilde.pt/~marado/blog/./networking-on-freedos-running-on-gnome-boxes---a-doscember-exercise.html">
+	<title>~marado: Networking on FreeDOS running on Gnome Boxes - a #DOScember exercise</title>
+	<link>https://tilde.pt/~marado/blog/networking-on-freedos-running-on-gnome-boxes---a-doscember-exercise.html</link>
+	<content:encoded>&lt;p&gt;For this year's #DOScember (which I found out only yesterday), here's a &quot;tip&quot;:&lt;/p&gt;
+
+&lt;p&gt;If you are trying to have TCP networking on a FreeDOS instalation running
+inside Gnome Boxes, this is what you need to do:&lt;/p&gt;
+
+&lt;ol&gt;
+&lt;li&gt;download the live CD&lt;/li&gt;
+&lt;li&gt;use the live CD to install FreeDOS (full installation)&lt;/li&gt;
+&lt;li&gt;after installation, shutdown the VM&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;rightclick on your VM, go to &quot;Preferences&quot; and &quot;Edit Configuration&quot;:&lt;/p&gt;
+
+&lt;p&gt;Here, where you see&lt;/p&gt;
+
+&lt;pre&gt;&lt;/pre&gt;
+
+&lt;p&gt;change it to&lt;/p&gt;
+
+&lt;pre&gt;&lt;/pre&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;boot up FreeDOS, and you should have network, with the DHCP client giving
+you a working IP.&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;Gnome Boxes uses virtio, and for systems that do not support it it emulates a
+Realtek RTL8139 by default. FreeDOS does not support virtio, but it does
+support RTL8139 - I do not know why RTSPKT.COM fails in this scenario. Instead
+of debuging it (December is ending soon!), I changed the interface to an AMD
+PCnet, which is also supported out of the box... and this one works.&lt;/p&gt;
+
+&lt;p&gt;And how do you make sure your network is operating correctly? Well, you'll find
+plenty of useful network utilities in C:\NET\MTCP (and the rest of that NET
+directory is worth taking a look!), including a PING.EXE!&lt;/p&gt;
+
+&lt;p&gt;But, but... PING works fine, but some other network commands (wget, for eg.)
+don't! Why?&lt;/p&gt;
+
+&lt;p&gt;Well... FreeDOS comes with two different network stacks (three actually, but I
+won't even talk about the third), MTCP and WATTCP. While MTCP has DHCP working
+fine... WATTCP doesn't (don't ask me why, remember what I said about no time
+for debug!). Not a problem, tho: run C:\NET\MTCP\DHCP.EXE and it will end up by
+telling you the configured network (IP, etc.), and you can just EDIT
+C:\FREEDOS\WATTCP.CFG that should be saying&lt;/p&gt;
+
+&lt;pre&gt;my_ip = dhcp
+&lt;/pre&gt;
+
+&lt;p&gt;and change it to instead say&lt;/p&gt;
+
+&lt;pre&gt;my_ip = 10.0.2.15
+netmask = 255.255.255.0
+gateway = 10.0.2.2
+nameserver = 10.0.2.3
+&lt;/pre&gt;
+
+&lt;p&gt;And voilá, wget now works! Of course...&lt;/p&gt;
+
+&lt;ul&gt;
+&lt;li&gt;wget does not support https correctly&lt;/li&gt;
+&lt;li&gt;htget does not support https at all&lt;/li&gt;
+&lt;li&gt;sshdos and scpdos do not work&lt;/li&gt;
+&lt;li&gt;links does not work (the lite version neither)&lt;/li&gt;
+&lt;li&gt;lynx does not work&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;So, hm, how do I get something that works, hm? Well... We have the graphical
+browser (email client and more) arachne installed (remember when I said at the
+beginning to do a full install?), and it has multiple ways of network
+support... but, just like with WATTCP, now that we have MTCP handling our
+network, we can just configure it to use those settings (ip, netmask, etc...)
+only, if I do, Arachne freezes.&lt;/p&gt;
+
+&lt;p&gt;There's another browser installed, however: dillo! When I tried it, it wasn't
+able to resolve any address, but it looks like that's because it uses WATTCP
+and not the system's default, so I had to&lt;/p&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;COPY C:\FREEDOS\WATTCP.CFG C:\NET\DILLO\ETC\WATTCP.CFG&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;and now the browser works... or does it? It solves the addresses, but clicking
+on links or typing addresses didn't do anything... until I clicked on a link
+that gave me a forbidden error - and that made me think that... well, it is an
+https issue (tldr: it's not working) joining the fact that it is very hard to
+find a corner of the web that doesn't force you to https. Fortunately there's
+&lt;a href=&quot;http://neverssl.com&quot;&gt;http://neverssl.com&lt;/a&gt; that exists exactly to be a
+non-https website!&lt;/p&gt;
+
+&lt;p&gt;So, now I have a web browser, but without https support...&lt;/p&gt;
+
+&lt;p&gt;Running FDIMPLES (FreeDOS package manager) I saw the entire list of what was
+installed, and saw a couple of useful things there to try that are not on
+&lt;code&gt;C:\NET&lt;/code&gt;: &lt;code&gt;curl&lt;/code&gt; and &lt;code&gt;rsync&lt;/code&gt;, they're at &lt;code&gt;C:\FREEDOS\BIN\&lt;/code&gt;.&lt;/p&gt;
+
+&lt;p&gt;&lt;code&gt;curl&lt;/code&gt; works as expected - for http, but for https it fails (lack of
+randomness). So many issues (and old versions of things) - should I be using a
+development version of FreeDOS instead?&lt;/p&gt;
+
+&lt;p&gt;As for rsync... this version does not have ssh support.&lt;/p&gt;
+
+&lt;h3&gt;So... what now?&lt;/h3&gt;
+
+&lt;p&gt;There's no conclusion to be had, this was just me spending a couple of hours
+playing with FreeDOS, running it on Gnome Boxes, and seeing what's the state of
+its networking stuff. I guess my next step would be to figure out what would be
+my favorite way of getting files moving across the host machine and FreeDOS (an
+http server? an ftp server? mounting the FreeDOS filesystem on the host?) - I
+wanted to try &lt;a href=&quot;https://github.com/jhpyle/mTCP&quot;&gt;mTCP's fork with UTF8
+support&lt;/a&gt;... But I suspect all of that will be
+left for next #DOScember!&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Note: if you were trying to read this blog post on &lt;a href=&quot;https://tilde.pt/~marado/planeta/&quot;&gt;planeta
+tilde&lt;/a&gt;, try directly &lt;a href=&quot;https://tilde.pt/~marado/blog/networking-on-freedos-running-on-gnome-boxes---a-doscember-exercise.html&quot;&gt;on my
+blog&lt;/a&gt;
+instead, as this blog post contains XML that the planet software fails to
+process correctly.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;tags: &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_dos.html&quot;&gt;dos&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_doscember.html&quot;&gt;doscember&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_freedos.html&quot;&gt;freedos&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_gnome-boxes.html&quot;&gt;gnome-boxes&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_gnome.html&quot;&gt;gnome&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_boxes.html&quot;&gt;boxes&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_vm.html&quot;&gt;vm&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_wattcp.html&quot;&gt;wattcp&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_rtl8139.html&quot;&gt;rtl8139&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_pcnet.html&quot;&gt;pcnet&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_mtcp.html&quot;&gt;mtcp&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_tcp.html&quot;&gt;tcp&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_wget.html&quot;&gt;wget&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_htget.html&quot;&gt;htget&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_ssh.html&quot;&gt;ssh&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_links.html&quot;&gt;links&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_lynx.html&quot;&gt;lynx&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_https.html&quot;&gt;https&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_neverssl.html&quot;&gt;neverssl&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_arachne.html&quot;&gt;arachne&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_dillo.html&quot;&gt;dillo&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_fdimples.html&quot;&gt;fdimples&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_curl.html&quot;&gt;curl&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_rsync.html&quot;&gt;rsync&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_planeta.html&quot;&gt;planeta&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_tilde.html&quot;&gt;tilde&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_en.html&quot;&gt;en&lt;/a&gt;&lt;/p&gt;</content:encoded>
+	<dc:date>2026-12-30T01:43:26+00:00</dc:date>
+	<dc:creator>~marado</dc:creator>
+</item>
 <item rdf:about="https://tilde.pt/~alchimista/blog/./ola-mundo-ou-quem-anda-por-tras-deste-terminal.html">
 	<title>~alchimista: Olá, mundo! (ou: quem anda por trás deste terminal)</title>
 	<link>https://tilde.pt/~alchimista/blog/ola-mundo-ou-quem-anda-por-tras-deste-terminal.html</link>
@@ -992,29 +1114,6 @@ para erros que possa ter feito e sugestões técnicas!)&lt;/p&gt;</content:encod
 &lt;p&gt;tags: &lt;a href=&quot;https://tilde.pt/~budd/blog/tag_Quote.html&quot;&gt;Quote&lt;/a&gt;&lt;/p&gt;</content:encoded>
 	<dc:date>2022-12-23T23:41:55+00:00</dc:date>
 	<dc:creator>~budd</dc:creator>
-</item>
-<item rdf:about="https://tilde.pt/~marado/blog/./merankorii-live-at-club-tidals-night-stream.html">
-	<title>~marado: Merankorii Live at Club Tidal's Night Stream</title>
-	<link>https://tilde.pt/~marado/blog/merankorii-live-at-club-tidals-night-stream.html</link>
-	<content:encoded>&lt;p&gt;&lt;img alt=&quot;Poster image for the festival&quot; src=&quot;https://tilde.pt/~marado/blog/longestnight-sunset.svg&quot; title=&quot;&quot; /&gt;&lt;/p&gt;
-
-&lt;p&gt;Celebrating the shortest?/longest? night (depending on where you are in the
-world), this year's Club Tidal solsice party is going to be a
-&lt;a href=&quot;https://sun.tidalcycles.org/&quot;&gt;24 hours festival&lt;/a&gt;, and my solo musical project
-&lt;a href=&quot;https://merankorii.blogspot.com/&quot;&gt;Merankorii&lt;/a&gt; is going to participate by
-playing Cycle #35 (if you're in Portugal, that will be at 21:20, on December
-21).&lt;/p&gt;
-
-&lt;p&gt;As some of you know, Yule is when my birthday also is, so this is a special
-celebration for me...&lt;/p&gt;
-
-&lt;p&gt;This online festival is going to be live streamed, so make sure to tune in
-during this 24h period and celebrate the Solstice by witnessing to people from
-all over the world livecoding sounds for your pleasure! &lt;/p&gt;
-
-&lt;p&gt;tags: &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_Merankorii.html&quot;&gt;Merankorii&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_live.html&quot;&gt;live&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_music.html&quot;&gt;music&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_tidalcycles.html&quot;&gt;tidalcycles&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_algorave.html&quot;&gt;algorave&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_concert.html&quot;&gt;concert&lt;/a&gt;, &lt;a href=&quot;https://tilde.pt/~marado/blog/tag_en.html&quot;&gt;en&lt;/a&gt;&lt;/p&gt;</content:encoded>
-	<dc:date>2022-12-19T23:37:40+00:00</dc:date>
-	<dc:creator>~marado</dc:creator>
 </item>
 
 </rdf:RDF>

@@ -15,6 +15,150 @@
 <div id="description">a tildelog on tildeverse</div>
 </div></div></div>
 <div id="divbody"><div class="content">
+<h3><a class="ablack" href="networking-on-freedos-running-on-gnome-boxes---a-doscember-exercise.html">
+Networking on FreeDOS running on Gnome Boxes - a #DOScember exercise
+</a></h3>
+<!-- bashblog_timestamp: #202612300143.26# -->
+<div class="subtitle">30 de dezembro de 2026 &mdash; 
+~marado
+</div>
+<!-- text begin -->
+
+<p>For this year's #DOScember (which I found out only yesterday), here's a "tip":</p>
+
+<p>If you are trying to have TCP networking on a FreeDOS instalation running
+inside Gnome Boxes, this is what you need to do:</p>
+
+<ol>
+<li>download the live CD</li>
+<li>use the live CD to install FreeDOS (full installation)</li>
+<li>after installation, shutdown the VM</li>
+<li><p>rightclick on your VM, go to "Preferences" and "Edit Configuration":</p>
+
+<p>Here, where you see</p>
+
+<pre>
+<script style="display: inline;">
+    <interface type="user">
+      <mac address="..."/>
+      <model type="rtl8139"/>
+      <...>
+    </interface>
+</script>
+</pre>
+
+<p>change it to</p>
+
+<pre>
+<script style="display: inline;" type="mytype">
+    <interface type="user">
+      <mac address="..."/>
+      <model type="pcnet"/>
+      <...>
+    </interface>
+</script>
+</pre></li>
+<li><p>boot up FreeDOS, and you should have network, with the DHCP client giving
+you a working IP.</p></li>
+</ol>
+
+<p>Gnome Boxes uses virtio, and for systems that do not support it it emulates a
+Realtek RTL8139 by default. FreeDOS does not support virtio, but it does
+support RTL8139 - I do not know why RTSPKT.COM fails in this scenario. Instead
+of debuging it (December is ending soon!), I changed the interface to an AMD
+PCnet, which is also supported out of the box... and this one works.</p>
+
+<p>And how do you make sure your network is operating correctly? Well, you'll find
+plenty of useful network utilities in C:\NET\MTCP (and the rest of that NET
+directory is worth taking a look!), including a PING.EXE!</p>
+
+<p>But, but... PING works fine, but some other network commands (wget, for eg.)
+don't! Why?</p>
+
+<p>Well... FreeDOS comes with two different network stacks (three actually, but I
+won't even talk about the third), MTCP and WATTCP. While MTCP has DHCP working
+fine... WATTCP doesn't (don't ask me why, remember what I said about no time
+for debug!). Not a problem, tho: run C:\NET\MTCP\DHCP.EXE and it will end up by
+telling you the configured network (IP, etc.), and you can just EDIT
+C:\FREEDOS\WATTCP.CFG that should be saying</p>
+
+<pre>
+my_ip = dhcp
+</pre>
+
+<p>and change it to instead say</p>
+
+<pre>
+my_ip = 10.0.2.15
+netmask = 255.255.255.0
+gateway = 10.0.2.2
+nameserver = 10.0.2.3
+</pre>
+
+<p>And voilá, wget now works! Of course...</p>
+
+<ul>
+<li>wget does not support https correctly</li>
+<li>htget does not support https at all</li>
+<li>sshdos and scpdos do not work</li>
+<li>links does not work (the lite version neither)</li>
+<li>lynx does not work</li>
+</ul>
+
+<p>So, hm, how do I get something that works, hm? Well... We have the graphical
+browser (email client and more) arachne installed (remember when I said at the
+beginning to do a full install?), and it has multiple ways of network
+support... but, just like with WATTCP, now that we have MTCP handling our
+network, we can just configure it to use those settings (ip, netmask, etc...)
+only, if I do, Arachne freezes.</p>
+
+<p>There's another browser installed, however: dillo! When I tried it, it wasn't
+able to resolve any address, but it looks like that's because it uses WATTCP
+and not the system's default, so I had to</p>
+
+<blockquote>
+  <p>COPY C:\FREEDOS\WATTCP.CFG C:\NET\DILLO\ETC\WATTCP.CFG</p>
+</blockquote>
+
+<p>and now the browser works... or does it? It solves the addresses, but clicking
+on links or typing addresses didn't do anything... until I clicked on a link
+that gave me a forbidden error - and that made me think that... well, it is an
+https issue (tldr: it's not working) joining the fact that it is very hard to
+find a corner of the web that doesn't force you to https. Fortunately there's
+<a href="http://neverssl.com">http://neverssl.com</a> that exists exactly to be a
+non-https website!</p>
+
+<p>So, now I have a web browser, but without https support...</p>
+
+<p>Running FDIMPLES (FreeDOS package manager) I saw the entire list of what was
+installed, and saw a couple of useful things there to try that are not on
+<code>C:\NET</code>: <code>curl</code> and <code>rsync</code>, they're at <code>C:\FREEDOS\BIN\</code>.</p>
+
+<p><code>curl</code> works as expected - for http, but for https it fails (lack of
+randomness). So many issues (and old versions of things) - should I be using a
+development version of FreeDOS instead?</p>
+
+<p>As for rsync... this version does not have ssh support.</p>
+
+<h3>So... what now?</h3>
+
+<p>There's no conclusion to be had, this was just me spending a couple of hours
+playing with FreeDOS, running it on Gnome Boxes, and seeing what's the state of
+its networking stuff. I guess my next step would be to figure out what would be
+my favorite way of getting files moving across the host machine and FreeDOS (an
+http server? an ftp server? mounting the FreeDOS filesystem on the host?) - I
+wanted to try <a href="https://github.com/jhpyle/mTCP">mTCP's fork with UTF8
+support</a>... But I suspect all of that will be
+left for next #DOScember!</p>
+
+<p><em>Note: if you were trying to read this blog post on <a href="https://tilde.pt/~marado/planeta/">planeta
+tilde</a>, try directly <a href="https://tilde.pt/~marado/blog/networking-on-freedos-running-on-gnome-boxes---a-doscember-exercise.html">on my
+blog</a>
+instead, as this blog post contains XML that the planet software fails to
+process correctly.</em></p>
+
+<p>tags: <a href='tag_dos.html'>dos</a>, <a href='tag_doscember.html'>doscember</a>, <a href='tag_freedos.html'>freedos</a>, <a href='tag_gnome-boxes.html'>gnome-boxes</a>, <a href='tag_gnome.html'>gnome</a>, <a href='tag_boxes.html'>boxes</a>, <a href='tag_vm.html'>vm</a>, <a href='tag_wattcp.html'>wattcp</a>, <a href='tag_rtl8139.html'>rtl8139</a>, <a href='tag_pcnet.html'>pcnet</a>, <a href='tag_mtcp.html'>mtcp</a>, <a href='tag_tcp.html'>tcp</a>, <a href='tag_wget.html'>wget</a>, <a href='tag_htget.html'>htget</a>, <a href='tag_ssh.html'>ssh</a>, <a href='tag_links.html'>links</a>, <a href='tag_lynx.html'>lynx</a>, <a href='tag_https.html'>https</a>, <a href='tag_neverssl.html'>neverssl</a>, <a href='tag_arachne.html'>arachne</a>, <a href='tag_dillo.html'>dillo</a>, <a href='tag_fdimples.html'>fdimples</a>, <a href='tag_curl.html'>curl</a>, <a href='tag_rsync.html'>rsync</a>, <a href='tag_planeta.html'>planeta</a>, <a href='tag_tilde.html'>tilde</a>, <a href='tag_en.html'>en</a></p>
+<!-- text end -->
 <h3><a class="ablack" href="remember-burning-dvds.html">
 Remember burning DVDs?
 </a></h3>
@@ -217,51 +361,6 @@ Não é procrastinação, é... outra coisa
 <p>Ou, por outras palavras: bem vindo ao tildeverso, ~maique!</p>
 
 <p>tags: <a href='tag_tilde.html'>tilde</a>, <a href='tag_tilde.pt.html'>tilde.pt</a>, <a href='tag_tildeverse.html'>tildeverse</a>, <a href='tag_pt.html'>pt</a></p>
-<!-- text end -->
-<h3><a class="ablack" href="minidebconf-portugal-2023.html">
-MiniDebConf Portugal 2023
-</a></h3>
-<!-- bashblog_timestamp: #202302091445.07# -->
-<div class="subtitle">09 de fevereiro de 2023 &mdash; 
-~marado
-</div>
-<!-- text begin -->
-
-<p><img src="https://pt2023.mini.debconf.org/media/pages_files/miniDebConf_logo_chicken_swirl-twocolor3-plain-smaller.svg" alt="a rooster of Barcelos surrounded by Debian's swirl: MiniDebConf Portugal's
-logo" title="" /></p>
-
-<p>I've been a Debian user for a long time, but I've always sought (and felt the
-lack of) some sort of impulse to be more involved with Debian. Part of it, I
-suppose, was the lack of someone 'closer' (not necessarily, but also physically
-close) following the same path, or pushing in the same direction...  Anyway,
-once in a while I did find some opportunities to do something about it: in 2008
-I helped organize <a href="https://mindboosternoori.blogspot.com/2008/04/tecnonov-2008-tomorrow-fnac-coimbra.html">Tecnonov
-2008</a>
-where not only we had a Debian Developer talking about the project, we also had
-a key-signing party (and I got my now expired key signed by the DD in
-question). The year later, I went to Aveiro for <a href="https://www.debian.org/events/2009/0801-debianday-pt">Debian Day PT
-2009</a>, but... well, that
-was so long ago that the t-shirt I've got there has already been recycled!</p>
-
-<p>It was thanks to <a href="https://sintra2019.ubucon.org/">Ubucon Europe 2019</a> in Sintra
-that I've learned for the first time that there was an ongoing attempt to being
-DebianDay to Portugal... and finally, in 2023, a "local test" is being
-organized, a <a href="https://pt2023.mini.debconf.org/">MiniDebConf in Lisbon</a> that
-will, hopefully, also serve as a step towards a future <a href="https://wiki.debian.org/DebConf/25">DebConf in
-Portugal</a>.</p>
-
-<p>I have to confess, the younger me of ten, or the even younger me of twenty
-years ago would be a lot more excited with this, but still, it is finally
-happening, so how could I not attend? So here I am: with time off taken from
-work, hotel room reserved, ready for a week of Debian (and more generically
-free software) along likeminded individuals. I've even decided to contribute
-more actively and give <a href="https://pt2023.mini.debconf.org/users/marado/">a talk and a
-workshop</a>...</p>
-
-<p>It starts already this sunday, and it lasts until thursday. See you there?</p>
-
-<p>tags: <a href='tag_debian.html'>debian</a>, <a href='tag_debianday.html'>debianday</a>, <a href='tag_tecnonov.html'>tecnonov</a>, <a href='tag_minidebconf.html'>minidebconf</a>, <a href='tag_lisbon.html'>lisbon</a>, <a href='tag_aveiro.html'>aveiro</a>, <a href='tag_debconf.html'>debconf</a>, <a href='tag_events.html'>events</a>, <a href='tag_portugal.html'>portugal</a>, <a href='tag_ubucon.html'>ubucon</a>, <a href='tag_talk.html'>talk</a>, <a href='tag_workshop.html'>workshop</a>, <a href='tag_Free-Software.html'>Free-Software</a>, <a href='tag_en.html'>en</a></p>
-
 <!-- text end -->
 <div id="all_posts"><a href="all_posts.html">arquivo</a> &mdash; <a href="all_tags.html">todos os tags</a> &mdash; <a href="feed.rss">rss</a></div>
 </div>
