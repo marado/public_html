@@ -1,0 +1,6 @@
+<div id="footer">
+	My blog posts are published <a href="https://ciberlandia.pt/@tilde.pt.marado.planeta@rss-parrot.net">in mastodon</a>, in case you want to publicly comment on them.
+	<hr/>
+	CC BY-SA <a href="https://tilde.pt/~marado/">~marado</a> &mdash; <a href="mailto:mindboosternoori@-NOSPAM-gmail.com">mindboosternoori&#64;gmail&#46;com</a><br/>
+	Generated with <a href="https://github.com/cfenollosa/bashblog">bashblog</a>, a simple bash script to create blogs like this one
+</div>
