@@ -18,6 +18,11 @@
 # nick_alias = marado-2026Q1
 # url_alias = https://tilde.pt/~marado/twtxt-2026Q1.txt
 #
+# You can find the next feed of twts (second quarter 2026) at:
+# next_nick = marado-2026H2
+# next_url = https://tilde.pt/~marado/twtxt-2026H2.txt
+# next_visualizer = https://tilde.pt/~marado/twtxt-2026H2.html
+#
 # You can find my current feed at:
 # current_nick = marado
 # current_url = https://tilde.pt/~marado/twtxt.txt
