@@ -1,0 +1,125 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="stylesheet" href="../styles.css" type="text/css" />
+<link rel="stylesheet" href="main.css" type="text/css" />
+<link rel="stylesheet" href="blog.css" type="text/css" />
+<link rel="alternate" type="application/rss+xml" title="assinar esta página..." href="feed.rss" />
+<title>NetBSD installation tips</title>
+</head><body>
+<div id="divbodyholder">
+<div class="headerholder"><div class="header">
+<div id="title">
+<h1 class="nomargin"><a class="ablack" href="https://tilde.pt/~marado/blog/index.html">~marado's tildelog</a></h1>
+<div id="description">a tildelog on tildeverse</div>
+</div></div></div>
+<div id="divbody"><div class="content">
+<!-- entry begin -->
+<h3><a class="ablack" href="netbsd-installation-tips.html">
+NetBSD installation tips
+</a></h3>
+<!-- bashblog_timestamp: #202701021447.54# -->
+<div class="subtitle">02 de janeiro de 2027 &mdash; 
+~marado
+</div>
+<!-- text begin -->
+
+<p>Is 2027 going to be the year of NetBSD on the desktop?</p>
+
+<p>I don't know the answer to that - what I know is that there's been a surge of interest in NetBSD, boosted by their stance regarding LLM-generated contributions (tldr: don't). I haven't used NetBSD for more than twenty years - but the desire to try it again has been growing. New year, new pet projects, right? There we go...</p>
+
+<p>There is a live CD NetBSD ISO, useful to try it on your hardware before commiting to actually installing there. But I'm not ready for even that just yet - I am more curious about the software stack in it, or what would it take for me to use a NetBSD installation for my main personal computer. So, I decided to start by the (easier and well supported) option or running a VM with it.</p>
+
+<p>In case this is useful to anyway... I'm using the currently latest NetBSD (11.1), a VM running on Gnome Boxes. I decided to give 4Gb of RAM an 20Gb disk space to the VM - but I'm not sure how suitable that is or not (I wouldn't recommend less, however).</p>
+
+<h4>Installation</h4>
+
+<p>Installing it is quite straight forward, but there are a couple of useful things to take into consideration:</p>
+
+<p>Don't 'next, next, next'. When you arrive to the configuration step... configure. That means, start by choosing the first option in the configuration screen, and "configure network". It is pretty straight forward (next, autoconfigure, etc.) but these configurations will take - and that is also going to lead you to the part where you name your machine (leave "your DNS domain" blank).</p>
+
+<p>On the "enable installation of packages" the default is "install", but that does not mean 'everything is ready for you to then install whatever you want', it means 'you need to enter here in otder to install'. Which is probablly what you want, so "configure" that option too - just enter it and accept the defaults, that will configure pkgin (NetBSD's software package installer) on your system. Even if you are not planning on installing anything from source, you should do the same thing for pkgsrc - it will leave your system ready to install from source if you ever change your mind, and if you don't... well, it won't bother you either.</p>
+
+<p>Don't forget to "Enable xdm" (assuming you want a graphical interface), and to 'Add a user'.</p>
+
+<p>The end of the installation process is quite anticlimatic - you'll need to choose the option "reboot your computer".</p>
+
+<h4>First boot?</h4>
+
+<p>Once you've rebooted your VM, you'll have it boot into X and from there into its default DE. One of the applications already open is a terminal, which is great since there's where I did my first change:</p>
+
+<pre>
+$ su -
+# pkgin in bash
+# chsh -s $(which bash) root
+# chsh -s $(which bash) marado # or whatever your local username is
+</pre>
+
+<p>It's not that I didn't find ksh charming back in the day, but even then I prefered bash, and nowadays... well, I'm just not interested in changing shells. This makes me happy enough, even if I don't have the <code>.bash_profile</code> and other configurations I grew used to.</p>
+
+<p>With this dealt with, my next step is to move to a DE of my choice. I know that KDE's support on NetBSD is... incomplete? Well, in truth I don't really know exactly what the state of KDE is on NetBSD, so I think I'm going to give it a spin. I might later on want to switch into SonicDE, but they don't have NetBSD packages yet and, well, whatever is the current KDE state on NetBSD will probably inform me of what can I expect of SonicDE later. If the KDE experience turns out not being acceptable, if I don't want to work on that I might 'fallback' to XFCE, which supposedly works very well on NetBSD.</p>
+
+<p>But how? Still in the terminal...</p>
+
+<pre>
+# pkgin in desktop-installer
+# desktop-installer
+</pre>
+
+<p>This will lead you to a text menu where you have several choices: the default CTWM, Gnome, KDE, LXDE, LXQT, MATE, XFCE and "custom" (which I did not choose to know what will it lead you to).</p>
+
+<h4>Oops - things broke!</h4>
+
+<p>If you end up in a sittuation where your system is broken (for eg., you decided to install KDE with the previous instructions, only it doesn't boot), then what you can do is boot as a single user. That will land you in a shell, without your keyboard layout configured, and your partitions available read-only. Find what you want to edit or change or fix (eg.: something in /root/.xinitrc), and make that mount point writable: <code>mount -u /</code>. (Yes, my solution for 'KDE doesn't run' was to just change the configuration to make it run ctwm again, instead... I'll get back to it - eventually!)</p>
+
+<h4>Some final words</h4>
+
+<p>At some point in time, I was used to deal with a quite heterogeneous bunch of different UNIX-style systems. But in time everything I did was reduced to GNU/Linux. This experiment is already showing me how much I am used to rely on things that aren't standard UNIX... It's not simply that I wanted to check the memory usage and typed <code>free</code> instead of <code>top</code>, it is that once I remembered that difference, instead of deciding to just do a <code>top -n1|grep ^Memory</code> I did a <code>pkgin in free</code> instead. Which also already gives me a few hints on what could I start doing, if I really pick up NetBSD as a hobby for 2027... I guess I could start with implementing a few more options on NetBSD's free...</p>
+
+<pre>
+netbsd# free --help
+Usage: free [-k|-m]
+
+gnu/linux# free --help
+Usage:
+ free [options]
+
+Options:
+ -b, --bytes         show output in bytes
+     --kilo          show output in kilobytes
+     --mega          show output in megabytes
+     --giga          show output in gigabytes
+     --tera          show output in terabytes
+     --peta          show output in petabytes
+ -k, --kibi          show output in kibibytes
+ -m, --mebi          show output in mebibytes
+ -g, --gibi          show output in gibibytes
+     --tebi          show output in tebibytes
+     --pebi          show output in pebibytes
+ -h, --human         show human-readable output
+     --si            use powers of 1000 not 1024
+ -l, --lohi          show detailed low and high memory statistics
+ -t, --total         show total for RAM + swap
+ -s N, --seconds N   repeat printing every N seconds
+ -c N, --count N     repeat printing N times, then exit
+ -w, --wide          wide output
+
+     --help     display this help and exit
+ -V, --version  output version information and exit
+
+For more details see free(1).
+</pre>
+
+<p>tags: <a href='tag_netbsd.html'>netbsd</a>, <a href='tag_unix.html'>unix</a>, <a href='tag_kde.html'>kde</a>, <a href='tag_sonicde.html'>sonicde</a>, <a href='tag_xfce.html'>xfce</a>, <a href='tag_bash.html'>bash</a>, <a href='tag_ctwm.html'>ctwm</a>, <a href='tag_gnome.html'>gnome</a>, <a href='tag_boxes.html'>boxes</a>, <a href='tag_gnome-boxes.html'>gnome-boxes</a>, <a href='tag_vm.html'>vm</a>, <a href='tag_xdm.html'>xdm</a>, <a href='tag_desktop-installer.html'>desktop-installer</a>, <a href='tag_pkgin.html'>pkgin</a>, <a href='tag_pkgsrc.html'>pkgsrc</a>, <a href='tag_free.html'>free</a>, <a href='tag_en.html'>en</a></p>
+<!-- text end -->
+<!-- entry end -->
+</div>
+<div id="footer">
+	My blog posts are published <a href="https://ciberlandia.pt/@tilde.pt.marado.planeta@rss-parrot.net">in mastodon</a>, in case you want to publicly comment on them.
+	<hr/>
+	CC BY-SA <a href="https://tilde.pt/~marado/">~marado</a> &mdash; <a href="mailto:mindboosternoori@-NOSPAM-gmail.com">mindboosternoori&#64;gmail&#46;com</a><br/>
+	Generated with <a href="https://github.com/cfenollosa/bashblog">bashblog</a>, a simple bash script to create blogs like this one
+</div>
+</div></div>
+</body></html>

@@ -106,7 +106,7 @@ development version of FreeDOS instead?
 
 As for rsync... this version does not have ssh support.
 
-### So... what now?
+#### So... what now?
 
 There's no conclusion to be had, this was just me spending a couple of hours
 playing with FreeDOS, running it on Gnome Boxes, and seeing what's the state of

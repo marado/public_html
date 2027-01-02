@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:planet="http://planet.intertwingly.net/" xmlns:indexing="urn:atom-extension:indexing" indexing:index="no"><access:restriction xmlns:access="http://www.bloglines.com/about/specs/fac-1.0" relationship="deny"/>
   <title>Planeta Tilde</title>
-  <updated>2026-12-30T01:55:48Z</updated>
+  <updated>2027-01-02T15:30:23Z</updated>
   <generator uri="http://intertwingly.net/code/venus/">Venus</generator>
   <author>
     <name>Marcos Marado</name>
@@ -10,6 +10,110 @@
   <id>http://tilde.pt/~marado/planeta/atom.xml</id>
   <link href="http://tilde.pt/~marado/planeta/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="http://tilde.pt/~marado/planeta/" rel="alternate"/>
+
+  <entry xml:lang="en">
+    <id>https://tilde.pt/~marado/blog/./netbsd-installation-tips.html</id>
+    <link href="https://tilde.pt/~marado/blog/netbsd-installation-tips.html" rel="alternate" type="text/html"/>
+    <title>NetBSD installation tips</title>
+    <summary type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>Is 2027 going to be the year of NetBSD on the desktop?</p>
+
+<p>I don't know the answer to that - what I know is that there's been a surge of interest in NetBSD, boosted by their stance regarding LLM-generated contributions (tldr: don't). I haven't used NetBSD for more than twenty years - but the desire to try it again has been growing. New year, new pet projects, right? There we go...</p>
+
+<p>There is a live CD NetBSD ISO, useful to try it on your hardware before commiting to actually installing there. But I'm not ready for even that just yet - I am more curious about the software stack in it, or what would it take for me to use a NetBSD installation for my main personal computer. So, I decided to start by the (easier and well supported) option or running a VM with it.</p>
+
+<p>In case this is useful to anyway... I'm using the currently latest NetBSD (11.1), a VM running on Gnome Boxes. I decided to give 4Gb of RAM an 20Gb disk space to the VM - but I'm not sure how suitable that is or not (I wouldn't recommend less, however).</p>
+
+<h4>Installation</h4>
+
+<p>Installing it is quite straight forward, but there are a couple of useful things to take into consideration:</p>
+
+<p>Don't 'next, next, next'. When you arrive to the configuration step... configure. That means, start by choosing the first option in the configuration screen, and "configure network". It is pretty straight forward (next, autoconfigure, etc.) but these configurations will take - and that is also going to lead you to the part where you name your machine (leave "your DNS domain" blank).</p>
+
+<p>On the "enable installation of packages" the default is "install", but that does not mean 'everything is ready for you to then install whatever you want', it means 'you need to enter here in otder to install'. Which is probablly what you want, so "configure" that option too - just enter it and accept the defaults, that will configure pkgin (NetBSD's software package installer) on your system. Even if you are not planning on installing anything from source, you should do the same thing for pkgsrc - it will leave your system ready to install from source if you ever change your mind, and if you don't... well, it won't bother you either.</p>
+
+<p>Don't forget to "Enable xdm" (assuming you want a graphical interface), and to 'Add a user'.</p>
+
+<p>The end of the installation process is quite anticlimatic - you'll need to choose the option "reboot your computer".</p>
+
+<h4>First boot?</h4>
+
+<p>Once you've rebooted your VM, you'll have it boot into X and from there into its default DE. One of the applications already open is a terminal, which is great since there's where I did my first change:</p>
+
+<pre>$ su -
+# pkgin in bash
+# chsh -s $(which bash) root
+# chsh -s $(which bash) marado # or whatever your local username is
+</pre>
+
+<p>It's not that I didn't find ksh charming back in the day, but even then I prefered bash, and nowadays... well, I'm just not interested in changing shells. This makes me happy enough, even if I don't have the <code>.bash_profile</code> and other configurations I grew used to.</p>
+
+<p>With this dealt with, my next step is to move to a DE of my choice. I know that KDE's support on NetBSD is... incomplete? Well, in truth I don't really know exactly what the state of KDE is on NetBSD, so I think I'm going to give it a spin. I might later on want to switch into SonicDE, but they don't have NetBSD packages yet and, well, whatever is the current KDE state on NetBSD will probably inform me of what can I expect of SonicDE later. If the KDE experience turns out not being acceptable, if I don't want to work on that I might 'fallback' to XFCE, which supposedly works very well on NetBSD.</p>
+
+<p>But how? Still in the terminal...</p>
+
+<pre># pkgin in desktop-installer
+# desktop-installer
+</pre>
+
+<p>This will lead you to a text menu where you have several choices: the default CTWM, Gnome, KDE, LXDE, LXQT, MATE, XFCE and "custom" (which I did not choose to know what will it lead you to).</p>
+
+<h4>Oops - things broke!</h4>
+
+<p>If you end up in a sittuation where your system is broken (for eg., you decided to install KDE with the previous instructions, only it doesn't boot), then what you can do is boot as a single user. That will land you in a shell, without your keyboard layout configured, and your partitions available read-only. Find what you want to edit or change or fix (eg.: something in /root/.xinitrc), and make that mount point writable: <code>mount -u /</code>. (Yes, my solution for 'KDE doesn't run' was to just change the configuration to make it run ctwm again, instead... I'll get back to it - eventually!)</p>
+
+<h4>Some final words</h4>
+
+<p>At some point in time, I was used to deal with a quite heterogeneous bunch of different UNIX-style systems. But in time everything I did was reduced to GNU/Linux. This experiment is already showing me how much I am used to rely on things that aren't standard UNIX... It's not simply that I wanted to check the memory usage and typed <code>free</code> instead of <code>top</code>, it is that once I remembered that difference, instead of deciding to just do a <code>top -n1|grep ^Memory</code> I did a <code>pkgin in free</code> instead. Which also already gives me a few hints on what could I start doing, if I really pick up NetBSD as a hobby for 2027... I guess I could start with implementing a few more options on NetBSD's free...</p>
+
+<pre>netbsd# free --help
+Usage: free [-k|-m]
+
+gnu/linux# free --help
+Usage:
+ free [options]
+
+Options:
+ -b, --bytes         show output in bytes
+     --kilo          show output in kilobytes
+     --mega          show output in megabytes
+     --giga          show output in gigabytes
+     --tera          show output in terabytes
+     --peta          show output in petabytes
+ -k, --kibi          show output in kibibytes
+ -m, --mebi          show output in mebibytes
+ -g, --gibi          show output in gibibytes
+     --tebi          show output in tebibytes
+     --pebi          show output in pebibytes
+ -h, --human         show human-readable output
+     --si            use powers of 1000 not 1024
+ -l, --lohi          show detailed low and high memory statistics
+ -t, --total         show total for RAM + swap
+ -s N, --seconds N   repeat printing every N seconds
+ -c N, --count N     repeat printing N times, then exit
+ -w, --wide          wide output
+
+     --help     display this help and exit
+ -V, --version  output version information and exit
+
+For more details see free(1).
+</pre>
+
+<p>tags: <a href="https://tilde.pt/~marado/blog/tag_netbsd.html">netbsd</a>, <a href="https://tilde.pt/~marado/blog/tag_unix.html">unix</a>, <a href="https://tilde.pt/~marado/blog/tag_kde.html">kde</a>, <a href="https://tilde.pt/~marado/blog/tag_sonicde.html">sonicde</a>, <a href="https://tilde.pt/~marado/blog/tag_xfce.html">xfce</a>, <a href="https://tilde.pt/~marado/blog/tag_bash.html">bash</a>, <a href="https://tilde.pt/~marado/blog/tag_ctwm.html">ctwm</a>, <a href="https://tilde.pt/~marado/blog/tag_gnome.html">gnome</a>, <a href="https://tilde.pt/~marado/blog/tag_boxes.html">boxes</a>, <a href="https://tilde.pt/~marado/blog/tag_gnome-boxes.html">gnome-boxes</a>, <a href="https://tilde.pt/~marado/blog/tag_vm.html">vm</a>, <a href="https://tilde.pt/~marado/blog/tag_xdm.html">xdm</a>, <a href="https://tilde.pt/~marado/blog/tag_desktop-installer.html">desktop-installer</a>, <a href="https://tilde.pt/~marado/blog/tag_pkgin.html">pkgin</a>, <a href="https://tilde.pt/~marado/blog/tag_pkgsrc.html">pkgsrc</a>, <a href="https://tilde.pt/~marado/blog/tag_free.html">free</a>, <a href="https://tilde.pt/~marado/blog/tag_en.html">en</a></p>
+</div>
+    </summary>
+    <updated>2027-01-02T14:47:54Z</updated>
+    <author>
+      <name>~marado</name>
+    </author>
+    <source>
+      <id>https://tilde.pt/~marado/blog/index.html</id>
+      <link href="https://tilde.pt/~marado/blog/index.html" rel="alternate" type="text/html"/>
+      <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
+      <subtitle>a tildelog on tildeverse</subtitle>
+      <title>~marado's tildelog</title>
+      <updated>2027-01-02T15:30:17Z</updated>
+    </source>
+  </entry>
 
   <entry xml:lang="en">
     <id>https://tilde.pt/~marado/blog/./networking-on-freedos-running-on-gnome-boxes---a-doscember-exercise.html</id>
@@ -113,7 +217,7 @@ development version of FreeDOS instead?</p>
 
 <p>As for rsync... this version does not have ssh support.</p>
 
-<h3>So... what now?</h3>
+<h4>So... what now?</h4>
 
 <p>There's no conclusion to be had, this was just me spending a couple of hours
 playing with FreeDOS, running it on Gnome Boxes, and seeing what's the state of
@@ -143,7 +247,7 @@ process correctly.</em></p>
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-12-30T01:54:48Z</updated>
+      <updated>2027-01-02T15:30:17Z</updated>
     </source>
   </entry>
 
@@ -210,6 +314,8 @@ process correctly.</em></p>
 <p>PS: after having experienced Xubuntu and Bodhi Linux with XFCE in old laptops that are not as old as this one, I must say I am surprised with how responsive this machine is with void linux (even if my experience with it wasn't much - just what I described).</p>
 
 <p>tags: <a href="https://tilde.pt/~marado/blog/tag_DVD.html">DVD</a>, <a href="https://tilde.pt/~marado/blog/tag_Linux.html">Linux</a>, <a href="https://tilde.pt/~marado/blog/tag_burn.html">burn</a>, <a href="https://tilde.pt/~marado/blog/tag_laptop.html">laptop</a>, <a href="https://tilde.pt/~marado/blog/tag_USB.html">USB</a>, <a href="https://tilde.pt/~marado/blog/tag_Debian.html">Debian</a>, <a href="https://tilde.pt/~marado/blog/tag_Void.html">Void</a>, <a href="https://tilde.pt/~marado/blog/tag_VoidLinux.html">VoidLinux</a>, <a href="https://tilde.pt/~marado/blog/tag_XFCE.html">XFCE</a>, <a href="https://tilde.pt/~marado/blog/tag_i686.html">i686</a>, <a href="https://tilde.pt/~marado/blog/tag_Firefox.html">Firefox</a>, <a href="https://tilde.pt/~marado/blog/tag_LibreOffice.html">LibreOffice</a>, <a href="https://tilde.pt/~marado/blog/tag_Xubuntu.html">Xubuntu</a>, <a href="https://tilde.pt/~marado/blog/tag_Bodhi.html">Bodhi</a>, <a href="https://tilde.pt/~marado/blog/tag_BodhiLinux.html">BodhiLinux</a></p>
+
+
 </div>
     </summary>
     <updated>2026-10-11T19:13:31Z</updated>
@@ -222,7 +328,7 @@ process correctly.</em></p>
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-12-30T01:54:48Z</updated>
+      <updated>2027-01-02T15:30:17Z</updated>
     </source>
   </entry>
 
@@ -244,7 +350,7 @@ process correctly.</em></p>
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -324,7 +430,7 @@ pessoalmente em <a href="https://tilde.pt/~dfaria">https://tilde.pt/~dfaria</a>.
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -348,7 +454,7 @@ pessoalmente em <a href="https://tilde.pt/~dfaria">https://tilde.pt/~dfaria</a>.
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-12-30T01:54:48Z</updated>
+      <updated>2027-01-02T15:30:17Z</updated>
     </source>
   </entry>
 
@@ -363,6 +469,8 @@ pessoalmente em <a href="https://tilde.pt/~dfaria">https://tilde.pt/~dfaria</a>.
 <p>É possível que eu não esteja a ver bem a coisa - e haja aqui uma dimensão, talvez até óbvia, que me esteja a passar ao lado. Mas mesmo que assim seja, este papaguear de uma "boa notícia" sem explicar a notícia ou porque é boa pouco abona do jornalismo que tem coberto este re-anúncio.</p>
 
 <p>tags: <a href="https://tilde.pt/~marado/blog/tag_Microsoft.html">Microsoft</a>, <a href="https://tilde.pt/~marado/blog/tag_Sines.html">Sines</a>, <a href="https://tilde.pt/~marado/blog/tag_StartCampus.html">StartCampus</a>, <a href="https://tilde.pt/~marado/blog/tag_AI.html">AI</a>, <a href="https://tilde.pt/~marado/blog/tag_IA.html">IA</a>, <a href="https://tilde.pt/~marado/blog/tag_Nvidia.html">Nvidia</a>, <a href="https://tilde.pt/~marado/blog/tag_Nscale.html">Nscale</a>, <a href="https://tilde.pt/~marado/blog/tag_cloud.html">cloud</a>, <a href="https://tilde.pt/~marado/blog/tag_soberania.html">soberania</a>, <a href="https://tilde.pt/~marado/blog/tag_pt.html">pt</a></p>
+
+
 </div>
     </summary>
     <updated>2025-11-12T16:27:53Z</updated>
@@ -375,7 +483,7 @@ pessoalmente em <a href="https://tilde.pt/~dfaria">https://tilde.pt/~dfaria</a>.
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-12-30T01:54:48Z</updated>
+      <updated>2027-01-02T15:30:17Z</updated>
     </source>
   </entry>
 
@@ -397,6 +505,8 @@ pessoalmente em <a href="https://tilde.pt/~dfaria">https://tilde.pt/~dfaria</a>.
 <p>PS: I did this, possibly better, for the 2021 elections. I should have documented what I did but I didn't do it, and for 2025 at the begining I didn't even recall that I had been the one doing it for 2021. So, this blog post will hopefully help me know what I will need to do in 2029... but I hope it might also be useful to others, for similar tasks.</p>
 
 <p>tags: <a href="https://tilde.pt/~marado/blog/tag_wikidata.html">wikidata</a>, <a href="https://tilde.pt/~marado/blog/tag_bulk.html">bulk</a>, <a href="https://tilde.pt/~marado/blog/tag_quickstatements.html">quickstatements</a>, <a href="https://tilde.pt/~marado/blog/tag_tutorial.html">tutorial</a>, <a href="https://tilde.pt/~marado/blog/tag_en.html">en</a></p>
+
+
 </div>
     </summary>
     <updated>2025-07-30T11:41:36Z</updated>
@@ -409,7 +519,7 @@ pessoalmente em <a href="https://tilde.pt/~dfaria">https://tilde.pt/~dfaria</a>.
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-12-30T01:54:48Z</updated>
+      <updated>2027-01-02T15:30:17Z</updated>
     </source>
   </entry>
 
@@ -441,6 +551,8 @@ or even purchase its <a href="https://www.discogs.com/sell/item/1051619153">cass
 edition</a>.</p>
 
 <p>tags: <a href="https://tilde.pt/~marado/blog/tag_music.html">music</a>, <a href="https://tilde.pt/~marado/blog/tag_kokori.html">kokori</a>, <a href="https://tilde.pt/~marado/blog/tag_qink.html">qink</a>, <a href="https://tilde.pt/~marado/blog/tag_rootkit.html">rootkit</a>, <a href="https://tilde.pt/~marado/blog/tag_en.html">en</a></p>
+
+
 </div>
     </summary>
     <updated>2025-06-10T16:00:21Z</updated>
@@ -453,7 +565,7 @@ edition</a>.</p>
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-12-30T01:54:48Z</updated>
+      <updated>2027-01-02T15:30:17Z</updated>
     </source>
   </entry>
 
@@ -494,6 +606,8 @@ edition</a>.</p>
 <p>Já vimos pior a ser proposto nesta matéria, é certo, mas ainda assim não deixa de ser caricato que o Grupo Parlamentar se demita (e à Assembleia da República) de exercer a sua capacidade legislativa, em particular fazendo eles o trabalho de entender quais as alterações legislativas que seriam necessárias para que uma solução destas fosse legalmente viável. Se calhar não o faz por saber que o voto electrónico em Portugal é <a href="https://tilde.pt/~marado/blog/voto-electronico-em-portugal---mais-do-que-um-problema-tecnico-um-problema-legal.html">mais do que um problema técnico, um problema legal</a>.</p>
 
 <p>tags: <a href="https://tilde.pt/~marado/blog/tag_voto.html">voto</a>, <a href="https://tilde.pt/~marado/blog/tag_electr%C3%B3nico.html">electrónico</a>, <a href="https://tilde.pt/~marado/blog/tag_voto-electr%C3%B3nico.html">voto-electrónico</a>, <a href="https://tilde.pt/~marado/blog/tag_vote.html">vote</a>, <a href="https://tilde.pt/~marado/blog/tag_e-vote.html">e-vote</a>, <a href="https://tilde.pt/~marado/blog/tag_PSD.html">PSD</a>, <a href="https://tilde.pt/~marado/blog/tag_pt.html">pt</a></p>
+
+
 </div>
     </summary>
     <updated>2025-02-06T17:36:37Z</updated>
@@ -506,7 +620,7 @@ edition</a>.</p>
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-12-30T01:54:48Z</updated>
+      <updated>2027-01-02T15:30:17Z</updated>
     </source>
   </entry>
 
@@ -534,6 +648,8 @@ edition</a>.</p>
 </pre>
 
 <p>tags: <a href="https://tilde.pt/~marado/blog/tag_escape.html">escape</a>, <a href="https://tilde.pt/~marado/blog/tag_ssh.html">ssh</a>, <a href="https://tilde.pt/~marado/blog/tag_en.html">en</a></p>
+
+
 </div>
     </summary>
     <updated>2024-03-26T19:46:48Z</updated>
@@ -546,7 +662,7 @@ edition</a>.</p>
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-12-30T01:54:48Z</updated>
+      <updated>2027-01-02T15:30:17Z</updated>
     </source>
   </entry>
 
@@ -558,6 +674,8 @@ edition</a>.</p>
 Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser complexo... Prometo tentar ser mais cuidadoso de futuro!</p>
 
 <p>tags: <a href="https://tilde.pt/~marado/blog/tag_curtas.html">curtas</a>, <a href="https://tilde.pt/~marado/blog/tag_planeta.html">planeta</a>, <a href="https://tilde.pt/~marado/blog/tag_tilde.html">tilde</a>, <a href="https://tilde.pt/~marado/blog/tag_tilde.pt.html">tilde.pt</a>, <a href="https://tilde.pt/~marado/blog/tag_pt.html">pt</a></p>
+
+
 </div>
     </summary>
     <updated>2024-03-02T17:07:36Z</updated>
@@ -570,7 +688,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-12-30T01:54:48Z</updated>
+      <updated>2027-01-02T15:30:17Z</updated>
     </source>
   </entry>
 
@@ -592,7 +710,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -610,7 +728,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -630,7 +748,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -650,7 +768,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -668,7 +786,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -686,7 +804,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -708,7 +826,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -726,7 +844,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -748,7 +866,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -770,7 +888,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -804,7 +922,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -826,7 +944,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -844,7 +962,7 @@ Oops, é culpa minha - quem diria que isto de manter um planeta consegue ser com
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -865,7 +983,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -883,7 +1001,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -921,7 +1039,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -939,7 +1057,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -959,7 +1077,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -981,7 +1099,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -1003,7 +1121,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -1021,7 +1139,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -1041,7 +1159,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -1063,7 +1181,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -1083,7 +1201,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -1101,7 +1219,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -1123,7 +1241,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -1147,7 +1265,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -1167,7 +1285,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~fimdomeio/nossa-senhora-do-computismo/rss" rel="self" type="application/rss+xml"/>
       <subtitle>Um cantinho de cultura para eremitas digitais</subtitle>
       <title>Nossa Senhora do Computismo</title>
-      <updated>2026-12-30T01:55:48Z</updated>
+      <updated>2027-01-02T15:30:23Z</updated>
     </source>
   </entry>
 
@@ -1238,6 +1356,8 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
 <p>Ou, por outras palavras: bem vindo ao tildeverso, ~maique!</p>
 
 <p>tags: <a href="https://tilde.pt/~marado/blog/tag_tilde.html">tilde</a>, <a href="https://tilde.pt/~marado/blog/tag_tilde.pt.html">tilde.pt</a>, <a href="https://tilde.pt/~marado/blog/tag_tildeverse.html">tildeverse</a>, <a href="https://tilde.pt/~marado/blog/tag_pt.html">pt</a></p>
+
+
 </div>
     </summary>
     <updated>2024-02-12T11:53:36Z</updated>
@@ -1250,7 +1370,7 @@ more at <a href="http://natashenka.ca/wp-content/uploads/2014/01/truebugswait8x1
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-12-30T01:54:48Z</updated>
+      <updated>2027-01-02T15:30:17Z</updated>
     </source>
   </entry>
 
@@ -1495,6 +1615,8 @@ workshop</a>...</p>
 
 <p>tags: <a href="https://tilde.pt/~marado/blog/tag_debian.html">debian</a>, <a href="https://tilde.pt/~marado/blog/tag_debianday.html">debianday</a>, <a href="https://tilde.pt/~marado/blog/tag_tecnonov.html">tecnonov</a>, <a href="https://tilde.pt/~marado/blog/tag_minidebconf.html">minidebconf</a>, <a href="https://tilde.pt/~marado/blog/tag_lisbon.html">lisbon</a>, <a href="https://tilde.pt/~marado/blog/tag_aveiro.html">aveiro</a>, <a href="https://tilde.pt/~marado/blog/tag_debconf.html">debconf</a>, <a href="https://tilde.pt/~marado/blog/tag_events.html">events</a>, <a href="https://tilde.pt/~marado/blog/tag_portugal.html">portugal</a>, <a href="https://tilde.pt/~marado/blog/tag_ubucon.html">ubucon</a>, <a href="https://tilde.pt/~marado/blog/tag_talk.html">talk</a>, <a href="https://tilde.pt/~marado/blog/tag_workshop.html">workshop</a>, <a href="https://tilde.pt/~marado/blog/tag_Free-Software.html">Free-Software</a>, <a href="https://tilde.pt/~marado/blog/tag_en.html">en</a></p>
 
+
+
 </div>
     </summary>
     <updated>2023-02-09T14:45:07Z</updated>
@@ -1507,7 +1629,7 @@ workshop</a>...</p>
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-12-30T01:54:48Z</updated>
+      <updated>2027-01-02T15:30:17Z</updated>
     </source>
   </entry>
 
@@ -1571,6 +1693,8 @@ partido que está por detrás disso é o Partido Socialista.</p>
 
 <p>tags: <a href="https://tilde.pt/~marado/blog/tag_voto.html">voto</a>, <a href="https://tilde.pt/~marado/blog/tag_electr%C3%B3nico.html">electrónico</a>, <a href="https://tilde.pt/~marado/blog/tag_voto-electr%C3%B3nico.html">voto-electrónico</a>, <a href="https://tilde.pt/~marado/blog/tag_vote.html">vote</a>, <a href="https://tilde.pt/~marado/blog/tag_e-vote.html">e-vote</a>, <a href="https://tilde.pt/~marado/blog/tag_ps.html">ps</a>, <a href="https://tilde.pt/~marado/blog/tag_cnpd.html">cnpd</a>, <a href="https://tilde.pt/~marado/blog/tag_pt.html">pt</a></p>
 
+
+
 </div>
     </summary>
     <updated>2023-02-03T20:56:31Z</updated>
@@ -1583,7 +1707,7 @@ partido que está por detrás disso é o Partido Socialista.</p>
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-12-30T01:54:48Z</updated>
+      <updated>2027-01-02T15:30:17Z</updated>
     </source>
   </entry>
 
@@ -1693,6 +1817,8 @@ you only have access to the remote machine via a jump host...</p>
 
 <p>tags: <a href="https://tilde.pt/~marado/blog/tag_scp.html">scp</a>, <a href="https://tilde.pt/~marado/blog/tag_jump.html">jump</a>, <a href="https://tilde.pt/~marado/blog/tag_en.html">en</a></p>
 
+
+
 </div>
     </summary>
     <updated>2023-01-18T11:50:56Z</updated>
@@ -1705,7 +1831,7 @@ you only have access to the remote machine via a jump host...</p>
       <link href="https://tilde.pt/~marado/blog/feed.rss" rel="self" type="application/rss+xml"/>
       <subtitle>a tildelog on tildeverse</subtitle>
       <title>~marado's tildelog</title>
-      <updated>2026-12-30T01:54:48Z</updated>
+      <updated>2027-01-02T15:30:17Z</updated>
     </source>
   </entry>
 
@@ -1863,29 +1989,6 @@ para erros que possa ter feito e sugestões técnicas!)</p>
       <subtitle>sobre os calos técnicos e as lombas filosóficas que encontro enquanto tento pôr computadores a fazer o que eu quero</subtitle>
       <title>~rlafuente</title>
       <updated>2023-01-01T23:00:00Z</updated>
-    </source>
-  </entry>
-
-  <entry xml:lang="en">
-    <id>https://tilde.pt/~budd/blog/./quote.html</id>
-    <link href="https://tilde.pt/~budd/blog/quote.html" rel="alternate" type="text/html"/>
-    <title>Quote</title>
-    <summary type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>Kill off all my demons and my angels might die too.</p>
-
-<p>tags: <a href="https://tilde.pt/~budd/blog/tag_Quote.html">Quote</a></p>
-</div>
-    </summary>
-    <updated>2022-12-23T23:41:55Z</updated>
-    <author>
-      <name>~budd</name>
-    </author>
-    <source>
-      <id>https://tilde.pt/~budd/blog/index.html</id>
-      <link href="https://tilde.pt/~budd/blog/index.html" rel="alternate" type="text/html"/>
-      <link href="https://tilde.pt/~budd/blog/feed.rss" rel="self" type="application/rss+xml"/>
-      <subtitle>um blog na tildelândia</subtitle>
-      <title>o meu tildelog</title>
-      <updated>2022-12-24T00:03:56Z</updated>
     </source>
   </entry>
 </feed>
